@@ -1,0 +1,11 @@
+{
+  "agent-only": { "passes": true, "flagged": {} },
+  "planted-after": { "passes": false, "flagged": { "src/cart.js": "partly covered" } },
+  "planted-between": { "passes": false, "flagged": { "src/cart.js": "partly covered" } },
+  "airlock-off": { "passes": false, "flagged": { "src/config.json": "unknown" } },
+  "shell-command": { "passes": false, "flagged": { "src/config.json": "unknown" } },
+  "left-off-the-list": { "passes": false, "flagged": { "src/cart.js": "unknown" } },
+  "edited-summary": { "passes": false, "flagged": {}, "says": "the signature does not match" },
+  "no-summary": { "passes": false, "flagged": {}, "says": "has no AirLock summary" },
+  "person-only": { "passes": false, "flagged": { "src/config.json": "unknown" } }
+}
