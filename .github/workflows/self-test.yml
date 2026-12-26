@@ -1,0 +1,23 @@
+# Checks every example branch against checks/expected.json. Run it yourself: fork the repository with all branches, or see the README.
+name: self-test
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  examples:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git fetch origin "+refs/notes/airlock/*:refs/notes/airlock/*"
+      - run: npm install --no-save --no-audit --no-fund ./airlock/airlock-mcp-0.1.15-dev.1.tgz
+      - run: node checks/self-test.mjs
