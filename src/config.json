@@ -1,5 +1,5 @@
 {
   "currency": "USD",
-  "debug": false,
+  "debug": true,
   "maxItems": 50
 }
