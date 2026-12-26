@@ -1,15 +1,17 @@
 # The check a project would use. It passes only when recorded agent edits explain every changed file.
 name: airlock
-on: pull_request_target
+on: pull_request
 permissions:
   contents: read
 jobs:
   coverage:
     runs-on: ubuntu-latest
     steps:
-      # The default branch, so a pull request cannot change its own check. Its code is never checked out or run.
+      # The base branch, so a pull request cannot change the signers list or the AirLock that checks it. It could still change this
+      # file, so a project should require a review for .github. The pull request's code is never checked out or run.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
           fetch-depth: 0
           persist-credentials: false
       - env:

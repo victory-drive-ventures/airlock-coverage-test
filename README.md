@@ -23,6 +23,8 @@ summary that says which changed files the recorded edits explain, and `airlock c
 - **AirLock cannot tell a person's edit from a bypass.** `person-only` is an honest change and is stopped too. That is why
   the check stops unexplained changes only with `--require-covered`.
 - **It trusts the signer's computer.** Whoever holds a listed key can sign false labels for a file, and this check would accept them.
+- **A pull request can edit the check itself.** The signers list and AirLock come from the base branch, but GitHub takes the workflow file
+  from the pull request. A project should require a review for changes under `.github/`.
 - "Covered" says that an agent's recorded edits made the change. It does not say that the change is good.
 - These are nine cases that we chose, with Claude Code only. They are not a measure of how often AirLock is right.
 
