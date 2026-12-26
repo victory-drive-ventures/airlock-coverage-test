@@ -19,5 +19,5 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: git fetch origin "+refs/notes/airlock/*:refs/notes/airlock/*"
-      - run: npm install --no-save --no-audit --no-fund ./airlock/airlock-mcp-0.1.15-dev.1.tgz
+      - run: npm install --no-save --no-audit --no-fund @victorydriveventures/airlock-mcp@0.1.15
       - run: node checks/self-test.mjs

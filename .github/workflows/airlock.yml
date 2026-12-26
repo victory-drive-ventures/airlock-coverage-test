@@ -20,4 +20,4 @@ jobs:
         run: |
           git fetch origin "$HEAD"
           git fetch origin "+refs/notes/airlock/$HEAD:refs/notes/airlock/$HEAD" || true
-          npx -y ./airlock/airlock-mcp-0.1.15-dev.1.tgz commit verify --commit "$HEAD" --base "$BASE" --allowed-signers .github/airlock-signers --require-covered
+          npx -y @victorydriveventures/airlock-mcp@0.1.15 commit verify --commit "$HEAD" --base "$BASE" --allowed-signers .github/airlock-signers --require-covered

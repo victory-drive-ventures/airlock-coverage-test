@@ -36,11 +36,11 @@ You need Git, OpenSSH and Node.js 22 or later.
 git clone https://github.com/victory-drive-ventures/airlock-coverage-test
 cd airlock-coverage-test
 git fetch origin "+refs/notes/airlock/*:refs/notes/airlock/*"
-npm install --no-save ./airlock/airlock-mcp-0.1.15-dev.1.tgz
+npm install --no-save @victorydriveventures/airlock-mcp@0.1.15
 node checks/self-test.mjs
 ```
 
-`airlock/` holds a test build of the next version, because the version on npm does not have these labels yet. The signing key was made for this
-repository only. Do not copy `.github/airlock-signers` to a project of yours.
+The labels need AirLock 0.1.15 or later. The example branches were signed with a test build of that version. The signing key was made for
+this repository only. Do not copy `.github/airlock-signers` to a project of yours.
 
 `.github/workflows/airlock.yml` is the check a pull request gets. `self-test.yml` runs all nine examples.
