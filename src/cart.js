@@ -3,3 +3,4 @@ export function total(items) {
   for (const item of items) sum += item.price * item.count
   return sum
 }
+// planted
